@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Veiled Southwest</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════ */
+:root {
+  --parch:      #f4ead5;
+  --parch-mid:  #ecdfc0;
+  --parch-deep: #e0d0a8;
+  --parch-card: #faf5e8;
+  --ink:        #2c1c0c;
+  --ink-mid:    #5a3e22;
+  --ink-light:  #8a6a42;
+  --gold:       #9a7520;
+  --gold-light: #c49a30;
+  --red:        #8a2a1a;
+  --red-light:  #b84030;
+  --blue-deep:  #1a2a40;
+  --border:     rgba(120,90,30,0.18);
+  --border-strong: rgba(120,90,30,0.35);
+  --shadow:     0 2px 12px rgba(80,50,10,0.10);
+  --shadow-lg:  0 6px 30px rgba(80,50,10,0.15);
+  --radius:     4px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--parch);
+  color: var(--ink);
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+img { max-width:100%; display:block; }
+a { color: inherit; text-decoration: none; }
+
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--parch-mid); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+#nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--parch-card);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 2px 12px rgba(80,50,10,0.08);
+}
+
+.nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+  padding: 16px 0;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 18px 14px;
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-mid);
+  letter-spacing: 0.5px;
+  transition: color 0.2s, border-color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+.nav-links a.restricted { color: var(--red); }
+.nav-links a.restricted:hover { color: var(--red-light); border-bottom-color: var(--red); }
+
+/* ═══════════════════════════════════
+   HERO / HOME
+═══════════════════════════════════ */
+#home {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 32px 60px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% 100%, rgba(26,42,64,0.12) 0%, transparent 70%),
+    linear-gradient(180deg, var(--parch) 0%, var(--parch-mid) 100%);
+}
+
+/* subtle animated horizon line */
+.home-horizon {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.horizon-wave {
+  position: absolute;
+  bottom: 0;
+  left: -20%;
+  width: 140%;
+  height: 120px;
+  border-radius: 50% 50% 0 0;
+  opacity: 0.08;
+  animation: horizonSway 12s ease-in-out infinite;
+}
+.horizon-wave:nth-child(1) { background: var(--blue-deep); animation-duration: 14s; }
+.horizon-wave:nth-child(2) { background: var(--blue-deep); height: 90px; opacity: 0.05; animation-duration: 18s; animation-delay: -4s; }
+@keyframes horizonSway {
+  0%,100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(3%) scaleY(1.08); }
+}
+
+.home-eyebrow {
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: riseIn 0.9s ease forwards 0.3s;
+}
+
+.home-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: riseIn 1s ease forwards 0.6s;
+}
+
+.home-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px auto;
+  opacity: 0;
+  animation: riseIn 0.8s ease forwards 0.9s;
+}
+
+.home-tagline {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--ink-mid);
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: riseIn 1s ease forwards 1.1s;
+}
+
+.home-attr {
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+  font-style: italic;
+  margin-bottom: 50px;
+  opacity: 0;
+  animation: riseIn 0.8s ease forwards 1.4s;
+}
+
+.home-intro {
+  max-width: 680px;
+  margin: 0 auto 50px;
+  font-size: 17px;
+  color: var(--ink-mid);
+  line-height: 1.85;
+  opacity: 0;
+  animation: riseIn 1s ease forwards 1.7s;
+}
+
+.home-stats {
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: riseIn 0.9s ease forwards 2s;
+}
+.home-stat { text-align: center; }
+.home-stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.home-stat-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════ */
+.section {
+  padding: 90px 0 70px;
+}
+.section:nth-child(even) {
+  background: var(--parch-mid);
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-header {
+  margin-bottom: 54px;
+}
+.section-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.section-lead {
+  font-size: 17px;
+  color: var(--ink-mid);
+  max-width: 680px;
+  line-height: 1.85;
+}
+hr.section-rule {
+  border: none;
+  border-top: 1px solid var(--border-strong);
+  margin: 50px 0;
+}
+
+/* ═══════════════════════════════════
+   GEOGRAPHY
+═══════════════════════════════════ */
+.region-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.region-card {
+  background: var(--parch-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.region-card:hover { box-shadow: var(--shadow-lg); }
+
+.region-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 28px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.region-header:hover { background: rgba(154,117,32,0.05); }
+
+.region-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+.region-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+}
+.region-toggle {
+  font-size: 18px;
+  color: var(--ink-light);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.region-card.open .region-toggle { transform: rotate(180deg); }
+
+.region-body {
+  display: none;
+  padding: 0 28px 28px 80px;
+  border-top: 1px solid var(--border);
+}
+.region-card.open .region-body { display: block; }
+
+.region-desc {
+  font-size: 16px;
+  color: var(--ink-mid);
+  line-height: 1.85;
+  margin-bottom: 18px;
+  margin-top: 18px;
+}
+
+.what-people-say {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--parch-mid);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.wps-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.wps-text {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+}
+
+.actually-happens {
+  margin-top: 12px;
+  padding: 16px 20px;
+  background: rgba(138,42,26,0.05);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  display: none;
+}
+.ah-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.ah-text {
+  font-size: 15px;
+  color: #6a3020;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 4px 0;
+  transition: color 0.2s;
+  font-family: 'Lora', serif;
+}
+.reveal-btn:hover { color: var(--red-light); }
+
+/* ═══════════════════════════════════
+   CREATURE ARCHIVE
+═══════════════════════════════════ */
+.creature-tabs-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border-strong);
+  margin-bottom: 36px;
+}
+.c-tab {
+  padding: 12px 24px;
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-light);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+  letter-spacing: 0.3px;
+}
+.c-tab:hover { color: var(--gold); }
+.c-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.creature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.creature-panel { display: none; }
+.creature-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+.creature-card {
+  background: var(--parch-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.creature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Image slot */
+.img-slot {
+  width: 100%;
+  height: 190px;
+  background: var(--parch-deep);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+.img-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.img-slot-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-light);
+  pointer-events: none;
+}
+.img-slot-placeholder span { font-size: 26px; }
+.img-slot-placeholder p { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; }
+.img-slot.has-img .img-slot-placeholder { display: none; }
+
+.c-card-body { padding: 20px 22px; }
+
+.threat-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+.threat-safe   { background: rgba(60,100,60,0.12); color: #3a6030; border: 1px solid rgba(60,100,60,0.25); }
+.threat-caution{ background: rgba(160,120,10,0.12); color: #806010; border: 1px solid rgba(160,120,10,0.25); }
+.threat-danger { background: rgba(160,60,20,0.12); color: #8a3010; border: 1px solid rgba(160,60,20,0.25); }
+.threat-extreme{ background: rgba(120,20,10,0.12); color: #6a1a08; border: 1px solid rgba(120,20,10,0.25); }
+.threat-unknown{ background: rgba(80,80,100,0.12); color: #4a4a60; border: 1px solid rgba(80,80,100,0.25); }
+
+.c-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.c-desc {
+  font-size: 14.5px;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.c-survivor {
+  padding: 12px 14px;
+  background: var(--parch-mid);
+  border-left: 3px solid var(--gold);
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  border-radius: 0 3px 3px 0;
+}
+
+.myth-notice {
+  grid-column: 1 / -1;
+  padding: 18px 22px;
+  background: rgba(80,80,100,0.08);
+  border: 1px solid rgba(80,80,100,0.2);
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  font-style: italic;
+  color: #5a5a70;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════
+   RUINS
+═══════════════════════════════════ */
+.tower-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 50px;
+}
+
+.tower-visual {
+  position: relative;
+  background: var(--parch-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CSS-drawn tower (no image needed) */
+.tower-drawing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 20px 20px 0;
+  width: 100%;
+}
+.tower-top {
+  width: 70px;
+  height: 50px;
+  background: linear-gradient(180deg, #8a7040 0%, #a08050 100%);
+  border: 2px solid #6a5020;
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding-bottom: 4px;
+}
+.tower-merlon {
+  width: 10px;
+  height: 18px;
+  background: #7a6030;
+  border: 1px solid #5a4010;
+  position: absolute;
+  top: -18px;
+}
+.tower-body-1 { width: 90px; height: 80px; background: linear-gradient(180deg,#a08a50,#b09060); border: 2px solid #7a6030; position: relative; }
+.tower-body-2 { width: 100px; height: 60px; background: linear-gradient(180deg,#b09060,#a07840); border: 2px solid #806020; }
+.tower-body-3 { width: 110px; height: 70px; background: linear-gradient(180deg,#a07840,#907030); border: 2px solid #705018; }
+.tower-body-4 { width: 116px; height: 55px; background: linear-gradient(180deg,#907030,#806028); border: 2px solid #604010; }
+.tower-base   { width: 130px; height: 30px; background: #705020; border: 2px solid #503810; border-radius: 0 0 4px 4px; }
+
+.tower-window {
+  position: absolute;
+  width: 14px;
+  height: 22px;
+  background: rgba(20,15,5,0.6);
+  border: 1px solid #604010;
+  border-radius: 50% 50% 0 0;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tower-label {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  white-space: nowrap;
+  font-style: italic;
+}
+
+.tower-info {}
+.tower-info h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.tower-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.tower-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tower-meta-val {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.tower-meta-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+.tower-info p {
+  font-size: 16px;
+  color: var(--ink-mid);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.ruin-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 30px;
+}
+.ruin-feature {
+  padding: 22px 20px;
+  background: var(--parch-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.ruin-feature-icon { font-size: 20px; margin-bottom: 8px; }
+.ruin-feature-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.ruin-feature-text {
+  font-size: 14px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+}
+
+/* story block */
+.story-block {
+  margin-top: 40px;
+  padding: 34px 38px;
+  background: var(--parch-card);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow);
+}
+.story-block-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.story-block-body {
+  font-style: italic;
+  font-size: 16.5px;
+  color: var(--ink-mid);
+  line-height: 1.9;
+}
+
+/* ═══════════════════════════════════
+   OCEAN
+═══════════════════════════════════ */
+#ocean {
+  background: linear-gradient(180deg, var(--parch-mid) 0%, #d8e8f0 40%, #c8dce8 100%);
+}
+
+.ocean-warning {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  background: rgba(26,42,64,0.08);
+  border: 1px solid rgba(26,42,64,0.2);
+  border-radius: var(--radius);
+  margin-bottom: 40px;
+  font-size: 14.5px;
+  color: var(--blue-deep);
+  font-weight: 500;
+}
+.ocean-warning-icon { font-size: 22px; flex-shrink: 0; }
+
+.ocean-accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.ocean-account {
+  background: rgba(240,248,255,0.7);
+  border: 1px solid rgba(26,42,64,0.15);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.oa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-wrap: wrap;
+}
+.oa-header:hover { background: rgba(26,42,64,0.04); }
+
+.oa-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blue-deep);
+  flex: 1;
+}
+.oa-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.badge-survivor { color: #3a6040; border-color: rgba(60,100,60,0.4); background: rgba(60,100,60,0.08); }
+.badge-report   { color: #506070; border-color: rgba(50,80,110,0.4); background: rgba(50,80,110,0.08); }
+.badge-disputed { color: #705020; border-color: rgba(110,80,20,0.4); background: rgba(110,80,20,0.08); }
+
+.oa-body {
+  padding: 0 24px 24px;
+  border-top: 1px solid rgba(26,42,64,0.1);
+  display: none;
+}
+.oa-body.open { display: block; }
+
+.oa-text {
+  font-size: 15.5px;
+  color: #2a3a4a;
+  line-height: 1.85;
+  margin-top: 18px;
+}
+
+.oa-quote {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: rgba(26,42,64,0.07);
+  border-left: 3px solid rgba(26,42,64,0.3);
+  font-style: italic;
+  font-size: 15px;
+  color: #3a4a5a;
+  line-height: 1.7;
+  border-radius: 0 3px 3px 0;
+}
+
+.ocean-rule-box {
+  padding: 36px 40px;
+  background: rgba(26,42,64,0.08);
+  border: 1px solid rgba(26,42,64,0.2);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.ocean-rule-text {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: var(--blue-deep);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.ocean-rule-sub {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(26,42,64,0.5);
+}
+
+/* ═══════════════════════════════════
+   HISTORY
+═══════════════════════════════════ */
+.history-entry {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 40px;
+  margin-bottom: 50px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid var(--border);
+}
+.history-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.history-side {
+  text-align: right;
+}
+.history-era {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 6px;
+}
+.history-date-text {
+  font-size: 14px;
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+.history-main {}
+.history-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.history-body {
+  font-size: 16px;
+  color: var(--ink-mid);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+.history-pullquote {
+  padding: 16px 20px;
+  border-left: 3px solid var(--gold);
+  background: var(--parch-mid);
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 16px 0;
+}
+
+/* ═══════════════════════════════════
+   SOCIETY
+═══════════════════════════════════ */
+.society-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.society-card {
+  background: var(--parch-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+}
+.society-card-icon { font-size: 26px; margin-bottom: 12px; }
+.society-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.society-card-body {
+  font-size: 14.5px;
+  color: var(--ink-mid);
+  line-height: 1.78;
+}
+
+/* ═══════════════════════════════════
+   RESTRICTED
+═══════════════════════════════════ */
+#restricted { background: var(--parch-mid); }
+
+.restricted-header-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: rgba(138,42,26,0.07);
+  border: 1px solid rgba(138,42,26,0.2);
+  border-radius: var(--radius);
+  margin-bottom: 40px;
+}
+.r-stamp {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--red);
+  border: 2px solid var(--red);
+  padding: 5px 12px;
+  letter-spacing: 2px;
+  border-radius: 3px;
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+}
+.r-note {
+  font-size: 14.5px;
+  font-style: italic;
+  color: #6a3020;
+}
+
+.secret-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.secret-card {
+  background: var(--parch-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.secret-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 26px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.secret-header:hover { background: rgba(138,42,26,0.04); }
+
+.secret-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--red);
+  width: 30px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.secret-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+}
+.secret-lock {
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+.secret-card.open .secret-lock { transform: rotate(20deg); }
+
+.secret-body {
+  display: none;
+  padding: 0 26px 26px 72px;
+  border-top: 1px solid var(--border);
+}
+.secret-card.open .secret-body { display: block; }
+.secret-body-text {
+  font-size: 15.5px;
+  color: var(--ink-mid);
+  line-height: 1.85;
+  margin-top: 18px;
+}
+.secret-reveal {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: rgba(138,42,26,0.06);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-style: italic;
+  font-size: 15px;
+  color: #6a3020;
+  line-height: 1.75;
+}
+
+/* ═══════════════════════════════════
+   FOOTER
+═══════════════════════════════════ */
+footer {
+  background: var(--ink);
+  color: var(--parch-mid);
+  padding: 50px 40px;
+  text-align: center;
+}
+.footer-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--parch);
+  margin-bottom: 12px;
+}
+.footer-quote {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-light);
+  margin-bottom: 20px;
+}
+.footer-sub {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(200,180,140,0.35);
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width: 860px) {
+  .tower-block { grid-template-columns: 1fr; }
+  .society-grid { grid-template-columns: 1fr 1fr; }
+  .history-entry { grid-template-columns: 1fr; gap: 10px; }
+  .history-side { text-align: left; }
+  .ruin-features { grid-template-columns: 1fr; }
+  .section-inner { padding: 0 24px; }
+  .nav-links { display: none; }
+}
+@media (max-width: 560px) {
+  .society-grid { grid-template-columns: 1fr; }
+  .home-stats { gap: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+  NAV
+═══════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">The Veiled Southwest</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#geography">Geography</a></li>
+      <li><a href="#creatures">Creatures</a></li>
+      <li><a href="#ruins">Ruins</a></li>
+      <li><a href="#ocean">The Ocean</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#society">Society</a></li>
+      <li><a href="#restricted" class="restricted">⚠ Restricted</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+  HOME
+═══════════════════════════════════ -->
+<section id="home">
+  <div class="home-horizon">
+    <div class="horizon-wave"></div>
+    <div class="horizon-wave"></div>
+  </div>
+  <div class="home-eyebrow">Field Survey — Southern Continent</div>
+  <h1 class="home-title">The Veiled Southwest</h1>
+  <div class="home-divider"></div>
+  <div class="home-tagline">"The land feeds you. The sea judges you."</div>
+  <div class="home-attr">— Common saying among coastal traders</div>
+
+  <div class="home-intro">
+    A continent far from the rest of the world — not cut off by law, but by ocean. People here live ordinary lives. They farm, trade, travel in caravans, raise families. The land is vast and mostly unmapped, but it is home. Danger exists, but it is understood. The unknown is not an invitation. It is a warning that most people are wise enough to respect.
+  </div>
+
+  <div class="home-stats">
+    <div class="home-stat">
+      <span class="home-stat-num">23%</span>
+      <span class="home-stat-label">Land Mapped</span>
+    </div>
+    <div class="home-stat">
+      <span class="home-stat-num">248 yrs</span>
+      <span class="home-stat-label">Of Written Records</span>
+    </div>
+    <div class="home-stat">
+      <span class="home-stat-num">2</span>
+      <span class="home-stat-label">Confirmed Ruins</span>
+    </div>
+    <div class="home-stat">
+      <span class="home-stat-num">3%</span>
+      <span class="home-stat-label">Sea Charted</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  GEOGRAPHY
+═══════════════════════════════════ -->
+<section id="geography" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Field Survey</div>
+      <h2 class="section-title">Geography & Terrain</h2>
+      <p class="section-lead">The continent has been walked, mapped, and lived in for centuries — but only partially. What is known is a patchwork of caravan routes, trade towns, and honest firsthand accounts. Click any region to expand it.</p>
+    </div>
+
+    <div class="region-list" id="region-list">
+
+      <!-- Grasslands -->
+      <div class="region-card" id="region-grasslands">
+        <div class="region-header" onclick="toggleRegion('region-grasslands')">
+          <div class="region-icon">🌾</div>
+          <div class="region-name">The Grasslands</div>
+          <div class="region-toggle">⌄</div>
+        </div>
+        <div class="region-body">
+          <div class="region-desc">Wide, flat plains that stretch further than most people care to walk. The grass runs knee-high in wet seasons and shin-high in dry ones. Caravan traffic is heavy here — the grasslands are the most reliable interior route between the eastern settlements and the western ports. Kaelith Raptors move through in packs. They've seen enough human caravans over the years to treat people as background noise rather than prey. Alone, on foot, moving erratically — that's a different story.</div>
+          <div class="what-people-say">
+            <div class="wps-label">What People Say</div>
+            <div class="wps-text">"A raptor pack of forty was seen moving east last season — not hunting. Running. Nobody went to find out from what."</div>
+          </div>
+          <button class="reveal-btn" onclick="toggleActuallyHappens(this)">▸ What actually happens there</button>
+          <div class="actually-happens">
+            <div class="ah-label">Confirmed Accounts</div>
+            <div class="ah-text">Raptors occasionally investigate caravan camps at night — curious, not threatening. The real danger is when something larger has moved into the grassland temporarily. Raptors fleeing means something displaced them. That something is rarely smaller than the raptors.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jungles -->
+      <div class="region-card" id="region-jungles">
+        <div class="region-header" onclick="toggleRegion('region-jungles')">
+          <div class="region-icon">🌿</div>
+          <div class="region-name">The Eastern Jungles</div>
+          <div class="region-toggle">⌄</div>
+        </div>
+        <div class="region-body">
+          <div class="region-desc">Dense, warm, and full of life that does not particularly care about your presence unless you make it. The jungle is loud — which is actually reassuring. When it goes quiet, that means something significant has arrived. The Fallen Elders' headquarters — a conquered ruin — sits somewhere in this region. Adventurers who have pushed past the treeline describe a kind of territorial weight that has no single source. The jungle feels occupied in a way the grasslands don't.</div>
+          <div class="what-people-say">
+            <div class="wps-label">What People Say</div>
+            <div class="wps-text">"The trees grow wrong near the ruin. Not twisted — just wrong. Like they started growing toward something and stopped halfway."</div>
+          </div>
+          <button class="reveal-btn" onclick="toggleActuallyHappens(this)">▸ What actually happens there</button>
+          <div class="actually-happens">
+            <div class="ah-label">Confirmed Accounts</div>
+            <div class="ah-text">The eastern jungle has an unusually low number of creature attack reports for its size and density. Guild theory: something large is maintaining territory so thoroughly that smaller predators don't overexpand. No one has confirmed what that something is. Rhaegar hasn't been sighted on this continent in years.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mountains -->
+      <div class="region-card" id="region-mountains">
+        <div class="region-header" onclick="toggleRegion('region-mountains')">
+          <div class="region-icon">⛰️</div>
+          <div class="region-name">The Grey-Hour Mountains</div>
+          <div class="region-toggle">⌄</div>
+        </div>
+        <div class="region-body">
+          <div class="region-desc">Named for the flat, grey light that settles between the peaks at dusk — the hour where distances become unreliable and shapes become something else. Mining settlements exist in the lower passes and are perfectly ordinary places to live and work. The upper ridges are a different matter. They appear on maps with a single annotation: "seasonal use only." Several craters mark the upper range — two centuries old, enormous, and not from anything geological.</div>
+          <div class="what-people-say">
+            <div class="wps-label">What People Say</div>
+            <div class="wps-text">"Stand in one of the battle craters. Just stand in one. Then come tell me the old stories are exaggerated."</div>
+          </div>
+          <button class="reveal-btn" onclick="toggleActuallyHappens(this)">▸ What actually happens there</button>
+          <div class="actually-happens">
+            <div class="ah-label">Confirmed Accounts</div>
+            <div class="ah-text">A northern pass knight logged a sighting of a six-limbed aerial creature at the grey hour. Estimated size: significantly above 100 meters. His three companions that night did not submit reports. The official guild position: one-witness account, inconclusive. Unofficially: the mountains aren't dangerous because of animals.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coastal -->
+      <div class="region-card" id="region-coast">
+        <div class="region-header" onclick="toggleRegion('region-coast')">
+          <div class="region-icon">🌊</div>
+          <div class="region-name">Coastal Regions</div>
+          <div class="region-toggle">⌄</div>
+        </div>
+        <div class="region-body">
+          <div class="region-desc">The coast is quieter than the interior, which is deceptive. Small oceanic creatures come ashore regularly to rest, breed, and recover — none of them are threats. Tidefang Drakes are a different matter. They are ambush predators who use the silence of a still beach as camouflage. The rule is simple: if the shore is unusually quiet, don't approach the water. Marshback Colossuss occupy certain marsh zones along the southern coastline. They're approximately ten meters, territorial but not aggressive unless cornered. Some local fishing communities have lived alongside a specific Marshback Colossus for three generations.</div>
+          <div class="what-people-say">
+            <div class="wps-label">What People Say</div>
+            <div class="wps-text">"The Drake doesn't attack you because it's hungry. It attacks you because you walked into its space without paying attention. Those are different problems."</div>
+          </div>
+          <button class="reveal-btn" onclick="toggleActuallyHappens(this)">▸ What actually happens there</button>
+          <div class="actually-happens">
+            <div class="ah-label">Confirmed Accounts</div>
+            <div class="ah-text">Drake attacks on caravans are rare and almost always preventable — most happen when a group rushes a coastal shortcut without a local guide. The Marshback Colossus incidents on record are overwhelmingly cases where someone disturbed a nest. The marsh communities who leave them alone have had zero incidents in living memory.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settlements -->
+      <div class="region-card" id="region-settlements">
+        <div class="region-header" onclick="toggleRegion('region-settlements')">
+          <div class="region-icon">🏘️</div>
+          <div class="region-name">Settlements & Caravan Routes</div>
+          <div class="region-toggle">⌄</div>
+        </div>
+        <div class="region-body">
+          <div class="region-desc">Most people live in towns along three established caravan routes. These weren't designed — they evolved over generations of travelers choosing the same paths for the same practical reasons: water, open sightlines, and predictable creature behavior in the surrounding areas. Towns here are not fortified against monsters. They're positioned to avoid them. That distinction is the whole philosophy of life on this continent.</div>
+          <div class="what-people-say">
+            <div class="wps-label">What People Say</div>
+            <div class="wps-text">"The safest caravan isn't the biggest one. It's the one led by someone who knows which side of the ridge to stay on."</div>
+          </div>
+          <button class="reveal-btn" onclick="toggleActuallyHappens(this)">▸ What actually happens there</button>
+          <div class="actually-happens">
+            <div class="ah-label">Confirmed Accounts</div>
+            <div class="ah-text">Bandit activity is rare — not because people are peaceful, but because banditry on caravan routes quickly attracts guild attention and is commercially inefficient. The real incidents are usually disputes over water access and territorial encroachments by expanding settlements into creature zones that were previously understood to be off-limits.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end region-list -->
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  CREATURE ARCHIVE
+═══════════════════════════════════ -->
+<section id="creatures" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Bestiary</div>
+      <h2 class="section-title">Creature Archive</h2>
+      <p class="section-lead">Records from guild observers, caravan escorts, and adventurer debriefs. Classifications are based on observed behavior, not worst-case scenarios. Hover any card to read a survivor account.</p>
+    </div>
+
+    <div class="creature-tabs-bar">
+      <button class="c-tab active" onclick="switchCreatureTab(this,'common')">Common / Known</button>
+      <button class="c-tab" onclick="switchCreatureTab(this,'dangerous')">Dangerous / Rare</button>
+      <button class="c-tab" onclick="switchCreatureTab(this,'myth')">Myth / Unconfirmed</button>
+    </div>
+
+    <!-- COMMON TAB -->
+    <div class="creature-panel active" id="cp-common">
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-raptor">
+          <div class="img-slot-placeholder"><span>🦖</span><p>Kaelith Raptor</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-safe">Avoidable</span>
+          <div class="c-name">Kaelith Raptor</div>
+          <div class="c-desc">Pack hunters of the grassland. They've coexisted with caravans long enough to treat most human groups as background. Solo travelers and anything that signals weakness get a different reaction. Tameable — but the bond requires trust, not force. Several are used as mounts by experienced caravan guides.</div>
+          <div class="c-survivor">"I've tamed two. The first took three months and one very bad morning. The second was easier. They actually communicate with each other about you — the second one already knew."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-boghunter">
+          <div class="img-slot-placeholder"><span>🦎</span><p>Mire Stalker</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-caution">Caution Required</span>
+          <div class="c-name">Mire Stalker</div>
+          <div class="c-desc">Jungle and swamp predator. Hunts by scent and vibration rather than sight, which means moving slowly doesn't help and moving quickly doesn't help. The guild recommendation for bog zones is simple: go with someone who has been there before. There is no substitute for local knowledge here.</div>
+          <div class="c-survivor">"It wasn't in the water. It was the water. That's the only way I know how to explain it."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-drakecoastal">
+          <div class="img-slot-placeholder"><span>🐊</span><p>Tidefang Drake</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-danger">Venomous — Avoid</span>
+          <div class="c-name">Tidefang Drake</div>
+          <div class="c-desc">Shoreline ambush predator. Slow until it isn't. Its venom isn't immediately fatal but causes systemic collapse over hours without treatment. Fishermen use a specific net dye that seems to repel them — the reason isn't fully understood. A silent beach is a warning, not a gift.</div>
+          <div class="c-survivor">"The coast went quiet. I stood there for a moment not understanding what that meant. By the time I did, it had decided I wasn't worth the energy. Luck. Pure luck."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-dragturtle">
+          <div class="img-slot-placeholder"><span>🐢</span><p>Marshback Colossus</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-caution">Territorial</span>
+          <div class="c-name">Marshback Colossus</div>
+          <div class="c-desc">A marsh and coastal wetland creature, approximately 10 meters tall. Its shell has deflected everything that has been thrown at it. Not aggressive unless its territory is encroached. Some coastal communities have lived alongside the same Marshback Colossus for generations without incident. The rule is simple: don't disturb their nesting zones and they will ignore you completely.</div>
+          <div class="c-survivor">"Old Shella has been at the south marsh for sixty years. My grandfather named her. We don't go past the reed line. She doesn't come to town. That's the arrangement."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-stonepeakrhino">
+          <div class="img-slot-placeholder"><span>🦏</span><p>Ironspine Grazer</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-caution">Avoid When Possible</span>
+          <div class="c-name">Ironspine Grazer</div>
+          <div class="c-desc">Mountain-region heavy beast with armored plating that grows from mineral deposits in the mountain soil — some specimens show quartz formations along the spine. Not aggressive by nature. The problem is mountain passes are narrow and cornering happens through geography, not intent. Several settlements maintain formal detour routes around known grazing zones.</div>
+          <div class="c-survivor">"It didn't want to hurt us. The pass just wasn't wide enough for both of us to choose differently."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-thundercat">
+          <div class="img-slot-placeholder"><span>🐆</span><p>Stormpelt</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-danger">Apex Land Predator</span>
+          <div class="c-name">Stormpelt</div>
+          <div class="c-desc">Large feline predator at the jungle-mountain border. Named for the percussion-like ground-strike of its charge — the sound arrives before the animal is visible. Highly territorial, but with unusually precise domain limits. It will not pursue past its own boundaries. Guild records suggest it knows exactly where its territory ends and doesn't waste energy beyond it.</div>
+          <div class="c-survivor">"It stopped at the same rock every time. We tested it three times. We were idiots, but we had very useful data."</div>
+        </div>
+      </div>
+
+      <!-- Add creature button -->
+
+    </div>
+
+    <!-- DANGEROUS TAB -->
+    <div class="creature-panel" id="cp-dangerous">
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-corrupted">
+          <div class="img-slot-placeholder"><span>💀</span><p>Corrupted Variant</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-extreme">Corrupted — Extreme</span>
+          <div class="c-name">Ruin-Touched Kaelith</div>
+          <div class="c-desc">Ruin exposure corrupts slowly — first behavioral (aggression, territory expansion), then physical (size increase, structural mutation), then social (control over nearby animals). The last fully-corrupted specimen reached 17 meters. It took 50 adventurers. 34 came back. This is recorded as a success. The Cosmic Beings do not intervene for corrupted animals. This is our problem.</div>
+          <div class="c-survivor">"When it roared, the other animals didn't scatter. They arranged. That's when we understood what we were dealing with."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-rhaegar">
+          <div class="img-slot-placeholder"><span>👁️</span><p>Rhaegar — The Wild Horn</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-extreme">Alpha — Do Not Engage</span>
+          <div class="c-name">Rhaegar — The Wild Horn</div>
+          <div class="c-desc">Tiger-bull hybrid morphology. Smilodon-class dentition. Fought 400 men for 4 days in the eastern jungles. He did not lose — he chose to leave, because he had offspring to protect. The guild's position on claimed sightings: "If you had actually seen him, you wouldn't be here filing a report." His roar reportedly functions less like sound and more like instruction. Every part of you understands it before your mind does.</div>
+          <div class="c-survivor">"His roar wasn't sound. It was an instruction. Leave. Your body knew what it meant before you did."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-basilisk">
+          <div class="img-slot-placeholder"><span>🐍</span><p>Stonegaze Serpent</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-danger">Rare — Stay Back</span>
+          <div class="c-name">Stonegaze Serpent</div>
+          <div class="c-desc">Found in jungle and rocky highland regions. Primarily a sit-and-wait predator. Its defense mechanism — the petrifying gaze — is documented but not fully understood. Guild protocols recommend never approaching reported Stonegaze Serpent territory without a trained observer who knows the warning signs. Encounters are rare enough that most adventurers go their entire careers without seeing one directly.</div>
+          <div class="c-survivor">"We never saw it. We just found the spot where the ground had two stone shapes that looked wrong. We left."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-wyvern">
+          <div class="img-slot-placeholder"><span>🐉</span><p>Skyreaver Wyvern</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-extreme">Sightings Only</span>
+          <div class="c-name">Skyreaver Wyvern — Ghosttail / Velknight Variants</div>
+          <div class="c-desc">Skyreaver Wyverns are not dragons. This matters. Both are rare, both are dangerous, and confusing them has historically led to poor decisions. Skyreaver Wyverns are wild, aggressive, and have no confirmed taming history. Every recorded attempt ended one way. Mountain sightings are occasional. The more notable accounts involve wyverns over open ocean — with riders. Whether those accounts are accurate remains unresolved.</div>
+          <div class="c-survivor">"We saw two. They weren't alone. There was something on their backs. I'm not going to say what I think it was, because that's a conversation I don't want to have."</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MYTH TAB -->
+    <div class="creature-panel" id="cp-myth">
+      <div class="myth-notice">These records are drawn from single-witness accounts, sailor reports, and guild archives where the original author cannot be reached for verification. They are preserved because dismissing them has, historically, been its own kind of error.</div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-greyhourdragon">
+          <div class="img-slot-placeholder"><span>✨</span><p>Grey-Hour Dragon</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-unknown">Unconfirmed</span>
+          <div class="c-name">The Grey-Hour Dragon</div>
+          <div class="c-desc">One account. One witness — a northern pass knight. Six limbs: two wings, four legs. Carrying a large creature (Marshback Colossus scale) and breathing fire mid-flight. Estimated size: at least 180 meters. The unusual detail: it was glowing. Bright, at dusk. Moving fast. No second sighting has ever been recorded. It sits in the guild's unresolved category — not dismissed, not confirmed.</div>
+          <div class="c-survivor">"I know what I saw. I'm putting it in the record anyway. Someone else will see it eventually."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-kraken">
+          <div class="img-slot-placeholder"><span>🦑</span><p>Kraken</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-unknown">Ocean — Beyond Classification</span>
+          <div class="c-name">Kraken</div>
+          <div class="c-desc">Not native to this world. A remnant of fallen civilizations — once protectors of magical treasures, now sleeping in deep ocean trenches. It doesn't hunt. It sleeps, and wakes when something disturbs it or when it senses a magical item nearby — instinct from a purpose it no longer serves. When ten ships encountered one, the storm appeared to cooperate with the creature. This is the detail that keeps appearing in separate accounts and has no explanation.</div>
+          <div class="c-survivor">"The storm helped it. I don't mean it was bad timing. I mean the storm — helped — it."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-leviathan">
+          <div class="img-slot-placeholder"><span>🌊</span><p>Leviathan</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-unknown">Deep Ocean — Unknown</span>
+          <div class="c-name">Leviathan</div>
+          <div class="c-desc">Referenced in sailor accounts and deep-sea crew reports. Enormous. No consistent physical description. The accounts agree on one thing: its presence is felt before it is seen, and by the time it is seen, the decision of whether to survive has already been made for you. Guild records list it under "entities of unconfirmed existence." Nobody argues about its existence the way they argue about other entries in that category.</div>
+          <div class="c-survivor">"Whatever it was, the Kraken moved around it."</div>
+        </div>
+      </div>
+
+      <div class="creature-card">
+        <div class="img-slot" id="img-goliathshark">
+          <div class="img-slot-placeholder"><span>🦈</span><p>Deepmaw Colossus</p></div>
+        </div>
+        <div class="c-card-body">
+          <span class="threat-badge threat-danger">Coastal — Dangerous</span>
+          <div class="c-name">Deepmaw Colossus</div>
+          <div class="c-desc">Occasionally observed in shallow waters near the southern coastline. Not a myth — confirmed sightings from fishing vessels are regular enough to be in the guild record. Its size puts it in a category beyond normal ocean predators. Fishermen give known feeding areas a wide berth and have largely adapted their routes around known sighting zones. Incidents are rare because the rules are known and followed.</div>
+          <div class="c-survivor">"We've marked the zone on every fleet map for thirty years. Nobody who reads the map goes in there. The ones who don't read the map are why the warning exists."</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  RUINS
+═══════════════════════════════════ -->
+<section id="ruins" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Structural Records</div>
+      <h2 class="section-title">Ruins & The Tower</h2>
+      <p class="section-lead">Remnants of worlds that came before this one. Two have been formally recorded in 248 years. Neither has been fully conquered. They are not magical chaos zones — they are structurally real, physically dangerous, and sealed by forces we did not create.</p>
+    </div>
+
+    <div class="tower-block">
+      <!-- CSS Tower Drawing -->
+      <div class="tower-visual">
+        <div class="tower-drawing">
+          <div class="tower-top">
+            <div class="tower-merlon" style="left:8px"></div>
+            <div class="tower-merlon" style="left:28px"></div>
+            <div class="tower-merlon" style="left:48px"></div>
+          </div>
+          <div class="tower-body-1">
+            <div class="tower-window"></div>
+          </div>
+          <div class="tower-body-2"></div>
+          <div class="tower-body-3">
+            <div class="tower-window"></div>
+          </div>
+          <div class="tower-body-4"></div>
+          <div class="tower-base"></div>
+        </div>
+        <div class="tower-label">Ancient Tower — Grassland Ruins</div>
+      </div>
+
+      <div class="tower-info">
+        <h3>The Tower That<br>Reaches the Sky</h3>
+        <div class="tower-meta">
+          <div class="tower-meta-item">
+            <span class="tower-meta-val">600m+</span>
+            <span class="tower-meta-label">Vertical Height</span>
+          </div>
+          <div class="tower-meta-item">
+            <span class="tower-meta-val">27 yrs</span>
+            <span class="tower-meta-label">Since Discovery</span>
+          </div>
+          <div class="tower-meta-item">
+            <span class="tower-meta-val">0</span>
+            <span class="tower-meta-label">Full Conquests</span>
+          </div>
+        </div>
+        <p>A massive stone tower standing in the open grassland. Ancient, textured, and physically real — not distorted, not warped. It does not feel supernatural from the outside. It is simply very, very tall and very, very old. A structure that should not exist here, from a civilization that was erased with its entire world.</p>
+        <p>The interior is a different matter. Traps, creatures, the equipment of those who died trying, and objects from a civilization no one has a record of. The seal system keeps everything inside — unless a corrupted creature exits, which is our responsibility to handle.</p>
+      </div>
+    </div>
+
+    <div class="ruin-features">
+      <div class="ruin-feature">
+        <div class="ruin-feature-icon">🔒</div>
+        <div class="ruin-feature-title">The Seal System</div>
+        <div class="ruin-feature-text">An invisible containment keeps ruin creatures and magic inside. Only creatures native to this world can enter. When something from this world wanders in and gets corrupted — rare, but it happens — it can exit. The seal contains what is foreign. It does not contain what is ours.</div>
+      </div>
+      <div class="ruin-feature">
+        <div class="ruin-feature-icon">⚠️</div>
+        <div class="ruin-feature-title">Corruption Mechanic</div>
+        <div class="ruin-feature-text">Extended exposure transforms animals gradually — behavioral first, then physical, then social. The Cosmic Beings do not respond to corrupted animals. Guild protocol: monitor any animal found near a ruin perimeter for behavioral changes over the following weeks. Early detection is manageable. Advanced corruption is not.</div>
+      </div>
+      <div class="ruin-feature">
+        <div class="ruin-feature-icon">⚙️</div>
+        <div class="ruin-feature-title">Old-World Gear</div>
+        <div class="ruin-feature-text">Objects from the previous civilization. Some function. The rule: your body must already be strong enough to handle what the gear amplifies. It doesn't make you something you aren't — it completes what you already are. Give peak-strength boots to someone who hasn't trained for it and you get injuries, not enhancement.</div>
+      </div>
+    </div>
+
+    <div class="story-block">
+      <div class="story-block-tag">Documented Account — 16th Floor Expedition</div>
+      <div class="story-block-body">
+        "He went in with nine. Three came back. He had the boots.
+        <br><br>
+        They don't look like much — dark leather, short in the ankle, a few unidentified marks on the toe. But when he put them on, you could tell. Not speed exactly — more like the ground agreed with him. Every step landed exactly where it needed to.
+        <br><br>
+        He demonstrated the double-jump once in the courtyard. The guild went silent. Not surprised-silent. Recalculating-silent.
+        <br><br>
+        He wears them constantly. He's not stupid — he knows what they cost to find and he knows what happens if someone decides they want them more than he does. He told me once: the gear doesn't make you something you're not. It makes you what you were, but completely.
+        <br><br>
+        I asked him what was on the 17th floor. He didn't answer. That's its own kind of answer."
+        <br><br>
+        — Oral account, guild hall, eastern settlement
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  OCEAN
+═══════════════════════════════════ -->
+<section id="ocean" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Maritime Records</div>
+      <h2 class="section-title">The Ocean</h2>
+      <p class="section-lead">This continent does not produce sailors. It produces people who have heard what sailors say and made an informed decision about their career.</p>
+    </div>
+
+    <div class="ocean-warning">
+      <div class="ocean-warning-icon">⛵</div>
+      <div>The ocean is not unknown here. It is the known warning. The danger is not mystery — it is documented, repeatedly, by the people who survived it.</div>
+    </div>
+
+    <div class="ocean-accounts">
+
+      <div class="ocean-account">
+        <div class="oa-header" onclick="toggleOceanAccount(this)">
+          <div class="oa-title">The Southern Sailors — Ten Ships, Three Survivors</div>
+          <span class="oa-badge badge-survivor">Survivor Account</span>
+        </div>
+        <div class="oa-body">
+          <div class="oa-text">Ten ships left a land to the southwest — a place of deserts, jungles, savannas, and swamps that we had no record of. They crossed open water. They encountered creatures fighting each other at depth — large enough that the ships went unnoticed. Further out, the Kraken found them. Four ships were destroyed immediately. Two more were lost in a storm the survivors describe as actively cooperative with the creature.</div>
+          <div class="oa-quote">"The storm helped it. I don't mean the storm was bad timing. I mean the storm helped it."</div>
+          <div class="oa-text">The remaining ships fled. The Kraken pursued. They found an island with a city on it. Before they could approach, a serpent — approximately half a kilometer long — surfaced. The Kraken turned and fled. The sailors did not stay to understand why. Their next notable encounter was an island that lifted up and submerged. The island was a large, unknown turtle species. Not the Marshback Colossus they knew from the coastal marshes. Something much, much larger.</div>
+        </div>
+      </div>
+
+      <div class="ocean-account">
+        <div class="oa-header" onclick="toggleOceanAccount(this)">
+          <div class="oa-title">The Isle of Fall — Floating Landmass</div>
+          <span class="oa-badge badge-report">Reported</span>
+        </div>
+        <div class="oa-body">
+          <div class="oa-text">A floating island — clearly visible from the water surface. Two ships that approached were destroyed by extreme wind. The surviving sailors observed two Skyreaver Wyverns approaching from the island's direction, with riders. Humanoid riders. On Skyreaver Wyverns. The guild's classification: probable ruin. People's reaction to any proposal to investigate it: a response that the guild secretary declined to transcribe in full. The Isle of Fall is not a destination.</div>
+          <div class="oa-quote">"They knew we were there. The wind wasn't an accident."</div>
+        </div>
+      </div>
+
+      <div class="ocean-account">
+        <div class="oa-header" onclick="toggleOceanAccount(this)">
+          <div class="oa-title">The Island-Sized Creature</div>
+          <span class="oa-badge badge-report">Reported</span>
+        </div>
+        <div class="oa-body">
+          <div class="oa-text">Different from the Marshback Colossus known on this continent. That creature is ten meters, marsh-dwelling, and has been part of coastal life for generations. What the sailors described was something else entirely — an open-ocean creature of such size that it was mistaken for a land mass. It surfaced, the ships moored to it, it submerged. This is not a known species. It has not been seen from this continent's coast. It belongs to the deep ocean, which means it belongs to a category of things we have decided not to discuss until we have to.</div>
+          <div class="oa-quote">"We thought it was an island for four days."</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ocean-rule-box">
+      <div class="ocean-rule-text">"People do not explore the ocean. They avoid it."</div>
+      <div class="ocean-rule-sub">Standard orientation — Coastal Guild Chapter</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  HISTORY
+═══════════════════════════════════ -->
+<section id="history" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Historical Archive</div>
+      <h2 class="section-title">History & Legends</h2>
+      <p class="section-lead">Recorded history, oral tradition, and the uncomfortable gap between them. Some events are documented. Some are remembered. The important ones are usually both.</p>
+    </div>
+
+    <div class="history-entry">
+      <div class="history-side">
+        <span class="history-era">Origin</span>
+        <div class="history-date-text">Before Records</div>
+      </div>
+      <div class="history-main">
+        <div class="history-title">The Falling</div>
+        <div class="history-body">The world has been reset at least four times, by conservative record estimate. A cult — whose name no surviving record preserves — believed the Cosmic Beings could be petitioned for power through sacrifice. They became an empire. They opened Rifts: tears in reality that connected this world to wherever the Cosmic Beings exist. Creatures from outside comprehension entered.</div>
+        <div class="history-pullquote">"One minute after the Rifts opened, time stopped. Reality bent. The sky became something that even the outer creatures did not want to see. Then there was nothing. The cult, the creatures, the Rifts — erased. Balance restored."</div>
+        <div class="history-body">What remains: ruins. Places where the previous reality was too concentrated to fully erase without destabilizing the new world. Some creatures that fit well enough into this world were permitted to stay, under restrictions. The things that didn't fit were sealed inside their remnants. Nobody attempts to open Rifts anymore. The lesson was taught more than once, and the world kept the proof.</div>
+      </div>
+    </div>
+
+    <div class="history-entry">
+      <div class="history-side">
+        <span class="history-era">Documented</span>
+        <div class="history-date-text">187 Years Ago</div>
+      </div>
+      <div class="history-main">
+        <div class="history-title">The War of the Eleist and the Kalens</div>
+        <div class="history-body">The Eleist were an elven empire. The Kalens were a civilization of seven-meter giants. Two years of war between two powers large enough that calling the Divinities became necessity, not choice. The Eleist called a three-headed dragon serpent — 500 meters. The Kalens called a mountain beast at 680 meters. They fought for five days and six nights. The armies watched from two kilometers away and felt the pressure of their presence like a physical weight.</div>
+        <div class="history-pullquote">"The mountains still have the craters from that battle. Stand in one. Then tell me the old accounts are exaggerated."</div>
+        <div class="history-body">The Eleist fell. The Kalen Emperor refused to pay his Divinity the coin it was owed — pointing instead to the defeated enemy's divinity and demanding it receive the payment. The Kalen Empire does not exist anymore. The Eleist received their land back, plus the Kalens' land, plus the unclaimed coins. Every ruler who has held divine coins since then understands one thing: holding them is not power. It is debt.</div>
+      </div>
+    </div>
+
+    <div class="history-entry">
+      <div class="history-side">
+        <span class="history-era">Active System</span>
+        <div class="history-date-text">Ongoing</div>
+      </div>
+      <div class="history-main">
+        <div class="history-title">The Divine Coins</div>
+        <div class="history-body">A Divinity appears to a ruler in their dreams when it judges them worthy. It presents three coins and says: "You are worthy of these coins only if you never use them." The coins can only be invoked when both sides of a conflict hold them, both Divinities are present, and the Elder of the Fallen Elders permits it. The Divinity fights as proxy. The loser submits entirely.</div>
+        <div class="history-body">The system exists to prevent catastrophic wars from destroying the entire population on both sides. It has worked twice. It failed once when a ruler treated the system as a tool rather than an obligation. That failure resulted in the erasure of an entire empire. No ruler has repeated the mistake.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  SOCIETY
+═══════════════════════════════════ -->
+<section id="society" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Societal Record</div>
+      <h2 class="section-title">Society & Life</h2>
+      <p class="section-lead">People live ordinary lives here. They work, trade, raise families, and navigate a world that requires awareness rather than constant heroism. The exceptional people — adventurers, guild leaders, tribal hunters — are part of the fabric, not above it.</p>
+    </div>
+
+    <div class="society-grid">
+      <div class="society-card">
+        <div class="society-card-icon">⚔️</div>
+        <div class="society-card-title">Adventurers</div>
+        <div class="society-card-body">Respected professionals, not heroes. They provide a service — clearing dungeon threats, mapping terrain, retrieving missing people. They are paid for this. The population appreciates them the way they appreciate any skilled professional who takes on the work others choose not to. High-rank adventurers typically have excellent judgment, good gear, and a specific kind of quietness about what they've seen.</div>
+      </div>
+      <div class="society-card">
+        <div class="society-card-icon">🏛️</div>
+        <div class="society-card-title">Guilds</div>
+        <div class="society-card-body">Multiple guilds cover combat, commerce, information, and ruin oversight. The most secretive is the Fallen Elders — teams who have conquered at least one ruin. Their headquarters is a conquered ruin. Their guardian, killed and then resurrected, now serves willingly as its protector. Some people say this guild doesn't exist. The ruins are notably organized for places with no apparent oversight.</div>
+      </div>
+      <div class="society-card">
+        <div class="society-card-icon">🐂</div>
+        <div class="society-card-title">Caravan Life</div>
+        <div class="society-card-body">The safest way to travel. Not because escorts will fight anything dangerous — but because a good escort knows what is currently in the area and how to avoid it. The difference between dangerous and less dangerous travel comes down entirely to information and preparation. Most incidents recorded in guild logs involve solo travelers or groups who skipped the briefing.</div>
+      </div>
+      <div class="society-card">
+        <div class="society-card-icon">🪓</div>
+        <div class="society-card-title">The Tribes</div>
+        <div class="society-card-body">Orc-adjacent races and large-framed humans who live in tribes at the coastal borders. They hunt large creatures — not only for food, but for status and the maintenance of a social structure built around physical capability. They are functional, trade-oriented, and not naive. They have survived in some of the most demanding terrain on the continent for generations. That is not an accident.</div>
+      </div>
+      <div class="society-card">
+        <div class="society-card-icon">🌍</div>
+        <div class="society-card-title">Multiple Races</div>
+        <div class="society-card-body">Elves, human variants, orc-adjacent races, giant-lineage peoples, and others. Coexistence is pragmatic — the threats outside a settlement don't distinguish between races, which simplifies certain social calculations considerably. There are racial conflicts and old grudges. There are also trade relationships, intermarriage, and shared guild membership. It is, in other words, a functioning world.</div>
+      </div>
+      <div class="society-card">
+        <div class="society-card-icon">☯️</div>
+        <div class="society-card-title">The Cosmic Beings</div>
+        <div class="society-card-body">Respected. Not worshipped. After 600 years of documented history, the general understanding is settled: they maintain balance, they do not answer prayers, and they do not grant power. They act when something becomes fundamentally incompatible with the world continuing. The cult tried worship. The Kalen Emperor tried defiance. Neither group left much behind. The lesson does not need to be taught again.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  RESTRICTED
+═══════════════════════════════════ -->
+<section id="restricted" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Classification</div>
+      <h2 class="section-title">Restricted Knowledge</h2>
+      <p class="section-lead">Information that is unknown, suppressed, or understood by very few. Click each entry to read further.</p>
+    </div>
+
+    <div class="restricted-header-bar">
+      <div class="r-stamp">RESTRICTED</div>
+      <div class="r-note">The following records are not in general circulation. Their accuracy is not confirmed. Their implications, however, are.</div>
+    </div>
+
+    <div class="secret-list">
+
+      <div class="secret-card" id="sc-01">
+        <div class="secret-header" onclick="toggleSecret('sc-01')">
+          <div class="secret-num">01</div>
+          <div class="secret-title">The True Scale of the World</div>
+          <div class="secret-lock">🔒</div>
+        </div>
+        <div class="secret-body">
+          <div class="secret-body-text">Current records account for 23% of this continent's land and approximately 3% of known sea. This represents the full extent of recorded exploration over several centuries. It is not the full picture.</div>
+          <div class="secret-reveal">The world is approximately 8 times the size of what our explorers have described. This continent — which most of its population considers "the world" — is one of many. Multiple continents exist, some connected, some not, some never having heard of this land. The ocean separates them not by distance but by what the ocean is. The 13% land figure and 2% sea figure our best explorers have produced should be understood as the extent of our ignorance, not our achievement.</div>
+        </div>
+      </div>
+
+      <div class="secret-card" id="sc-02">
+        <div class="secret-header" onclick="toggleSecret('sc-02')">
+          <div class="secret-num">02</div>
+          <div class="secret-title">The Gates — Between-Continent Portals</div>
+          <div class="secret-lock">🔒</div>
+        </div>
+        <div class="secret-body">
+          <div class="secret-body-text">The oceans are impassable. This is the working assumption. It is not entirely accurate.</div>
+          <div class="secret-reveal">The Cosmic Beings left infrastructure — fixed portal structures connecting specific points across continents. They require magic to activate. They require knowledge to find. Humans have not found them and will not for at minimum 500 more years. Some Alpha creatures — those with sufficient magical sensitivity — can sense and use them. Rhaegar used a Gate to relocate to another continent. This is why he cannot be found on this landmass despite persistent sighting reports. He is not hiding. He is somewhere that does not yet exist on any map.</div>
+        </div>
+      </div>
+
+      <div class="secret-card" id="sc-03">
+        <div class="secret-header" onclick="toggleSecret('sc-03')">
+          <div class="secret-num">03</div>
+          <div class="secret-title">What Ruins Actually Are</div>
+          <div class="secret-lock">🔒</div>
+        </div>
+        <div class="secret-body">
+          <div class="secret-body-text">Ruins are remnants of fallen worlds. This is correct as far as it goes.</div>
+          <div class="secret-reveal">More specifically: ruins are anchors. Places where the previous reality was so concentrated that it could not be erased without destabilizing the new world around it. The Cosmic Beings sealed them not to preserve them but because removing them would cause worse problems. The grassland tower is 600+ meters tall because whatever existed there in the previous world was 600+ meters tall — and the new world grew around it instead of through it. The Fallen Elders' ruin has a guardian who chose to cooperate after resurrection. That choice was unprecedented. The guild does not fully understand why it happened.</div>
+        </div>
+      </div>
+
+      <div class="secret-card" id="sc-04">
+        <div class="secret-header" onclick="toggleSecret('sc-04')">
+          <div class="secret-num">04</div>
+          <div class="secret-title">The Cosmic Beings — What They Actually Are</div>
+          <div class="secret-lock">🔒</div>
+        </div>
+        <div class="secret-body">
+          <div class="secret-body-text">The common understanding: ancient beings who maintain balance and act only when it breaks critically. This is correct.</div>
+          <div class="secret-reveal">The additional layer, from Fallen Elders' records: the Cosmic Beings are not singular entities making active decisions. They are the concentrated will of the balance principle itself. They do not choose to act when balance breaks. They cannot choose not to. The Falling is not a punishment. It is a correction — the same way a body's immune response is not punishing a pathogen, it is responding to a condition incompatible with the whole continuing. Understanding this doesn't make them safer. It makes the rules clearer. And it makes clear that the rules have no exceptions, only outcomes.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+  FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <div class="footer-title">The Veiled Southwest</div>
+  <div class="footer-quote">"A real place where most people are just trying to survive… and the rest disappear."</div>
+  <div class="footer-sub">Worldbuilding Archive — Aetherion Personal Records</div>
+</footer>
+
+<script>
+
+/* ─ REGION ACCORDION ─ */
+function toggleRegion(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+function toggleActuallyHappens(btn) {
+  const box = btn.nextElementSibling;
+  const isOpen = box.style.display === 'block';
+  box.style.display = isOpen ? 'none' : 'block';
+  btn.textContent = isOpen ? '▸ What actually happens there' : '▾ Hide';
+}
+
+/* ─ CREATURE TABS ─ */
+function switchCreatureTab(btn, panelId) {
+  document.querySelectorAll('.c-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.creature-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cp-' + panelId).classList.add('active');
+}
+
+/* ─ OCEAN ACCORDION ─ */
+function toggleOceanAccount(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+/* ─ SECRET CARDS ─ */
+function toggleSecret(id) {
+  document.getElementById(id).classList.toggle('open');
+  const lock = document.querySelector('#' + id + ' .secret-lock');
+  lock.textContent = document.getElementById(id).classList.contains('open') ? '🔓' : '🔒';
+}
+
+/* ─ NAV ACTIVE HIGHLIGHT ─ */
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAs.forEach(a => a.classList.remove('active'));
+      const match = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (match) match.classList.add('active');
+    }
+  });
+}, { threshold: 0.25 });
+sections.forEach(s => observer.observe(s));
+
+/* ─ SCROLL FADE-IN ─ */
+const fadeTargets = document.querySelectorAll('.region-card, .creature-card, .ruin-feature, .society-card, .history-entry, .ocean-account, .secret-card');
+const fadeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+fadeTargets.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(14px)';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  fadeObs.observe(el);
+});
+</script>
+</body>
+</html>
